@@ -91,4 +91,11 @@
   height: 100%;
   border: 0;
   background-color: #fff;
+  /* A text file follows the system scheme: white text on a transparent
+     canvas in dark mode. Inheriting the page's dark scheme left that canvas
+     transparent over this white, so a Markdown preview was white on white
+     (mirobody#394). With the frame light the two schemes differ, and Chrome
+     and Safari paint the document's own dark canvas instead. In light mode
+     the white still shows behind black text. */
+  color-scheme: light;
 }
