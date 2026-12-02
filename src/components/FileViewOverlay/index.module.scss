@@ -91,4 +91,9 @@
   height: 100%;
   border: 0;
   background-color: #fff;
+  /* Declares the white surface light. Without it the frame inherits the dark
+     page's scheme, a text file's document renders white text with a
+     transparent canvas, and a Markdown preview in dark mode was white on
+     white (mirobody#394). */
+  color-scheme: light;
 }
