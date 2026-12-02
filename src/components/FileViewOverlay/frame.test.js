@@ -1,9 +1,11 @@
 /**
  * The file frame keeps a white backing behind PDFs and text files. A text
- * file's document is transparent and takes its text colour from the colour
- * scheme it inherits, so in dark mode the white frame showed white text: a
- * Markdown preview was blank (mirobody#394). The frame has to declare its
- * white surface light whenever it paints one.
+ * file's document follows the system scheme, so in dark mode it has white
+ * text on a transparent canvas; while the frame inherited the page's dark
+ * scheme that canvas stayed transparent over the white, and a Markdown
+ * preview was blank (mirobody#394). A light frame no longer matches the
+ * document's dark scheme, so Chrome and Safari paint the document's own dark
+ * canvas instead. The frame must stay light whenever it paints white.
  */
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
